@@ -1,1 +1,19 @@
-[]
+[
+  { "name": "点我加1", "url": "https://tapme.onrender.com/" },
+  { "name": "抓猫猫", "url": "https://phaser-catch-the-cat-five.vercel.app/" },
+  { "name": "五子棋", "url": "https://gomoku-alpha-smoky.vercel.app/" },
+  { "name": "跳跳兔历险记", "url": "https://super-mairo.vercel.app/" },
+  { "name": "中国围棋", "url": "https://chinese-go-psi.vercel.app/" },
+  { "name": "俄罗斯方块1", "url": "https://amosecp.github.io/Tetris/" },
+  { "name": "数独游戏", "url": "https://sudoku-seven-amber.vercel.app/" },
+  { "name": "俄罗斯方块2", "url": "https://amosecp.github.io/tetris-cube/" },
+  { "name": "坦克对战", "url": "https://tank-vs-planes-web-afzc-one.vercel.app/" },
+  { "name": "中国台球", "url": "https://billiard-web-ten.vercel.app/" },
+  { "name": "三人斗地主", "url": "https://community-server-pink.vercel.app/" },
+  { "name": "中国麻将", "url": "https://majiang-htj7.onrender.com/" },
+  { "name": "中国象棋", "url": "https://xiangqi-fec1.onrender.com/" },
+  { "name": "象棋生存挑战", "url": "https://eb6c5369.pinme.dev/" },
+  { "name": "公路赛车", "url": "https://amosecp.github.io/car-racing/" },
+  { "name": "云莓快跑", "url": "https://amosecp.github.io/cloudberry-run/" },
+  { "name": "坦克大战", "url": "https://www.xrhshui.com/zh/games/tankcraft/play?lang=zh-CN" }
+]
