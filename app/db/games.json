@@ -15,5 +15,6 @@
   { "name": "象棋生存挑战", "url": "https://eb6c5369.pinme.dev/" },
   { "name": "公路赛车", "url": "https://amosecp.github.io/car-racing/" },
   { "name": "云莓快跑", "url": "https://amosecp.github.io/cloudberry-run/" },
-  { "name": "坦克大战", "url": "https://www.xrhshui.com/zh/games/tankcraft/play?lang=zh-CN" }
+  { "name": "坦克大战", "url": "https://www.xrhshui.com/zh/games/tankcraft/play?lang=zh-CN" },
+  { "name": "星火骑士", "url": "https://amosecp.github.io/ember-knight/"}
 ]
