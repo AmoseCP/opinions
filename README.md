@@ -1,6 +1,18 @@
 # Opinions
 
-Opinions is a Next.js reading archive. The site uses the article summaries in `app/db/stories.json` for search, topic filters, pagination, and individual article pages.
+Opinions is a Next.js game directory and reading archive. The home page lists games, and `/posts` provides search, topic filters, and pagination for the summaries in `app/db/stories.json`.
+
+## 添加游戏
+
+编辑 `app/db/games.json`，把空数组替换为以下格式。每项只需要游戏名称和完整的 HTTP 或 HTTPS 链接，首页按列表顺序显示。
+
+```json
+[
+  { "name": "游戏名称", "url": "https://example.com/game" }
+]
+```
+
+添加多款游戏时，用逗号分隔各项。列表为空时，首页显示「暂无游戏」。
 
 ## Getting started
 

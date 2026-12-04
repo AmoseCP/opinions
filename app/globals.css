@@ -89,7 +89,7 @@ main.shell { flex: 1; }
 }
 
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
-.header-inner, .footer-inner, .section-heading, .feedback {
+.header-inner, .footer-inner, .section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -134,35 +134,7 @@ main.shell { flex: 1; }
 .moon { display: var(--moon-display); width: .82rem; height: .82rem; border-radius: 50%; box-shadow: -.24rem .2rem 0 0 currentColor; transform: translate(.1rem, -.1rem); }
 .sun { display: var(--sun-display); line-height: 1; font-size: 1.2rem; }
 
-.home { padding-block: 2.5rem 4.5rem; }
-.hero {
-  display: grid;
-  grid-template-columns: 46% 54%;
-  min-height: 27rem;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: #122b24;
-  color: #fff;
-}
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: clamp(2rem, 5vw, 4.6rem);
-}
 .eyebrow { font-size: .875rem; font-weight: 650; letter-spacing: .075em; color: var(--accent); }
-.hero .eyebrow { color: #b5ddc9; }
-.hero h1 {
-  margin-top: 1rem;
-  font-size: clamp(2.25rem, 4.9vw, 4.2rem);
-  line-height: 1.13;
-  letter-spacing: -.055em;
-}
-.hero h1 em { color: #bcdfc1; font-style: normal; }
-.hero-description { margin-top: 1.25rem; max-width: 23rem; color: #d3e5db; }
-.hero-image { position: relative; min-height: 13rem; }
-.hero-image img { object-fit: cover; object-position: 59% center; }
 .button {
   min-height: 2.75rem;
   display: inline-flex;
@@ -176,19 +148,15 @@ main.shell { flex: 1; }
   text-decoration: none;
   white-space: nowrap;
 }
-.hero-button { margin-top: 1.5rem; background: #cce9ce; color: #122b24; }
-.hero-button:hover { background: #e3f1df; }
-.hero-button:focus-visible { outline-color: #cce9ce; }
 .primary-button { background: var(--accent); color: var(--on-accent); }
 .primary-button:hover { background: var(--accent-hover); }
 .outline-button { border-color: var(--line); background: var(--surface); color: var(--text); }
 .outline-button:hover { border-color: var(--accent); }
 
-.archive { margin-top: 3.5rem; }
-.archive, .feedback { scroll-margin-top: 1rem; }
+.archive-page { padding-block: 3rem 4.5rem; }
 .section-heading { align-items: end; margin-bottom: 1.3rem; }
-.section-heading h2, .feedback h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; letter-spacing: -.035em; }
-.section-heading p, .feedback p { margin-top: .4rem; color: var(--muted); overflow-wrap: anywhere; }
+.section-heading h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.2; letter-spacing: -.035em; }
+.section-heading p { margin-top: .4rem; color: var(--muted); overflow-wrap: anywhere; }
 .search-form { display: flex; gap: .5rem; width: min(100%, 24rem); flex: 0 0 auto; }
 input:not([type='hidden']) {
   width: 100%;
@@ -266,15 +234,6 @@ input::placeholder { color: var(--muted); }
 }
 .empty-state { padding: 2rem 1rem; text-align: center; }
 .empty-state p { margin: .4rem 0 1rem; color: var(--muted); }
-.feedback {
-  margin-top: 3.5rem;
-  padding: clamp(1.25rem, 4vw, 2.25rem);
-  border: 1px solid var(--line);
-  border-radius: .85rem;
-  background: var(--tint);
-}
-.feedback-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); }
 .footer-inner { min-height: 4.5rem; }
 .footer-brand { font-size: 1.1rem; font-weight: 750; color: var(--text); letter-spacing: -.045em; }
@@ -298,10 +257,8 @@ input::placeholder { color: var(--muted); }
 }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 2rem); }
-  .home { padding-top: 1rem; }
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .section-heading, .feedback { flex-direction: column; align-items: stretch; }
-  .archive, .feedback { margin-top: 2.5rem; }
+  .archive-page { padding-top: 1.75rem; }
+  .section-heading { flex-direction: column; align-items: stretch; }
 }
 @media (max-width: 520px) {
   .header-inner { min-height: 3.75rem; gap: .55rem; }
@@ -309,4 +266,5 @@ input::placeholder { color: var(--muted); }
   .brand { font-size: 1.18rem; gap: .4rem; }
   .brand-mark { width: 1.6rem; height: 1.6rem; }
   .post-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-inner { flex-wrap: wrap; padding-block: .9rem; }
 }

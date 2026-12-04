@@ -19,8 +19,6 @@ export const popularTopics = [...topicCounts.entries()]
   .slice(0, 7)
   .map(([name]) => name)
 
-export const storyCount = published.length
-
 export function findStory(id: string) {
   return published.find((story) => String(story.id) === id)
 }
@@ -47,5 +45,5 @@ export function archiveHref({ query = '', topic = '', page = 1 } = {}) {
   if (topic) params.set('topic', topic)
   if (page > 1) params.set('page', String(page))
   const search = params.toString()
-  return search ? `/?${search}#articles` : '/#articles'
+  return search ? `/posts?${search}` : '/posts'
 }

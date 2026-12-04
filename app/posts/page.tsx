@@ -1,0 +1,85 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import PostInfo from '@/components/posts/PostInfo'
+import { archiveHref, findStories, popularTopics } from '@/lib/stories'
+
+export const metadata: Metadata = {
+  title: '文章档案',
+  description: '浏览 Opinions 的文章档案，按关键词或主题查找文章摘要。',
+}
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>
+
+function readParam(value: string | string[] | undefined, limit: number) {
+  return (Array.isArray(value) ? value[0] : value)?.trim().slice(0, limit) ?? ''
+}
+
+const pageSize = 9
+
+export default async function PostsPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams
+  const query = readParam(params.q, 160)
+  const topic = readParam(params.topic, 160)
+  const results = findStories(query, topic)
+  const pageCount = Math.max(1, Math.ceil(results.length / pageSize))
+  const requestedPage = Number(readParam(params.page, 12))
+  const page = Number.isInteger(requestedPage) ? Math.min(pageCount, Math.max(1, requestedPage)) : 1
+  const visibleStories = results.slice((page - 1) * pageSize, page * pageSize)
+  const pages = [...new Set([1, page - 1, page, page + 1, pageCount])]
+    .filter((number) => number >= 1 && number <= pageCount)
+    .sort((a, b) => a - b)
+  const topics = topic && !popularTopics.includes(topic) ? [...popularTopics, topic] : popularTopics
+
+  return (
+    <main id="main-content" className="shell archive-page">
+      <section className="archive" id="articles" aria-labelledby="archive-heading">
+        <div className="section-heading">
+          <div>
+            <h1 id="archive-heading">文章档案</h1>
+            <p>{query ? `“${query}”的搜索结果 · ` : ''}{results.length.toLocaleString('zh-CN')} 篇摘要</p>
+          </div>
+          <form className="search-form" role="search" action="/posts">
+            <label className="sr-only" htmlFor="archive-query">搜索文章</label>
+            {topic && <input type="hidden" name="topic" value={topic} />}
+            <input key={query} id="archive-query" type="search" name="q" maxLength={160} defaultValue={query} placeholder="搜索标题、作者或主题" />
+            <button className="button primary-button" type="submit">搜索</button>
+          </form>
+        </div>
+
+        <nav className="topics" aria-label="文章主题">
+          <Link href={archiveHref({ query })} aria-current={!topic ? 'true' : undefined}>全部主题</Link>
+          {topics.map((name) => (
+            <Link key={name} href={archiveHref({ query, topic: name })} aria-current={topic === name ? 'true' : undefined}>{name}</Link>
+          ))}
+        </nav>
+
+        {visibleStories.length ? (
+          <div className="post-grid">
+            {visibleStories.map((story) => <PostInfo key={story.id} post={story} />)}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <h3>没有找到匹配的文章</h3>
+            <p>试试其他关键词，或浏览全部主题。</p>
+            <Link className="button primary-button" href="/posts">清除筛选</Link>
+          </div>
+        )}
+
+        {pageCount > 1 && (
+          <nav className="pagination" aria-label="文章分页">
+            {page > 1 && <Link href={archiveHref({ query, topic, page: page - 1 })} rel="prev">上一页</Link>}
+            {pages.map((number, index) => (
+              <span className="page-group" key={number}>
+                {index > 0 && number > pages[index - 1] + 1 && <span aria-hidden="true">…</span>}
+                {number === page
+                  ? <span className="current-page" aria-current="page" aria-label={`第 ${number} 页`}>{number}</span>
+                  : <Link href={archiveHref({ query, topic, page: number })} aria-label={`第 ${number} 页`}>{number}</Link>}
+              </span>
+            ))}
+            {page < pageCount && <Link href={archiveHref({ query, topic, page: page + 1 })} rel="next">下一页</Link>}
+          </nav>
+        )}
+      </section>
+    </main>
+  )
+}

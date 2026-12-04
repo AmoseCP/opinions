@@ -17,7 +17,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <main id="main-content" className="shell detail">
-      <Link className="text-link" href="/#articles">返回文章档案</Link>
+      <Link className="text-link" href="/posts">返回文章档案</Link>
       <article className="detail-article">
         <p className="eyebrow">文章摘要</p>
         <h1 lang="en">{story.title}</h1>

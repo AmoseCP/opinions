@@ -11,8 +11,8 @@ const geist = localFont({
 })
 
 export const metadata: Metadata = {
-  title: { default: 'Opinions · 阅读档案', template: '%s | Opinions' },
-  description: '浏览 Opinions 的文章档案，发现关于信仰、生活与成长的文章摘要。',
+  title: { default: 'Opinions · 游戏大厅', template: '%s | Opinions' },
+  description: '浏览 Opinions 的游戏目录，打开你想玩的游戏。',
 }
 
 const setInitialTheme = `try { const theme = localStorage.getItem('opinions-theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme } catch {}`

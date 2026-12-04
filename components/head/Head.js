@@ -10,7 +10,7 @@ export default function Head() {
           <span>Opinions</span>
         </Link>
         <nav className="site-nav" aria-label="网站导航">
-          <Link href="/#articles">文章</Link>
+          <Link href="/posts">文章</Link>
           <Link href="/#feedback">反馈</Link>
           <Link href="/auth/login">账户</Link>
           <ThemeToggle />
