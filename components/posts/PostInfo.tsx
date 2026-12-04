@@ -1,33 +1,17 @@
-'use client'
-
-import React from 'react'
 import Link from 'next/link'
+import { archiveHref, storyDate, type Story } from '@/lib/stories'
 
-interface Post {
-  id: number;
-  name: string;
-  author: string;
-  title: string;
-  desc: string;
-  picture?: string;
-  tags: string[];
-  status: string[];
-  readtime: string;
-}
-
-type PostProps = {
-  post: Post
-}
-
-const PostInfo: React.FC<PostProps> = ({ post }) => {
-  return(
-    <div className="row-start-3 flex gap-2 flex-wrap items-center justify-center">
-      <img src={post.picture} alt='image'/>
-      <span>{post.title}</span>
-      <span>{post.author}</span>
-      <span>{post.desc}</span>
-    </div>
+export default function PostInfo({ post }: { post: Story }) {
+  return (
+    <article className="post-card">
+      {post.tags[0] && <Link className="post-topic" href={archiveHref({ topic: post.tags[0] })} lang="en">{post.tags[0]}</Link>}
+      <h3 lang="en"><Link href={`/posts/${post.id}`} prefetch={false}>{post.title}</Link></h3>
+      {post.desc && <p className="post-excerpt" lang="en">{post.desc}</p>}
+      <div className="post-meta">
+        <span lang="en">{post.author}</span>
+        <time dateTime={post.date.slice(0, 10)}>{storyDate(post.date)}</time>
+        <span lang="en">{post.readtime}</span>
+      </div>
+    </article>
   )
 }
-
-export default PostInfo

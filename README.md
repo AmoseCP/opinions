@@ -1,20 +1,16 @@
-A blog platform based on Nextjs. Both the front-end and back-end use Typescript. Everyone is welcome to contribute code.
-## Getting Started
+# Opinions
 
-Clone the code, install dependences, and then run the development server:
+Opinions is a Next.js reading archive. The site uses the article summaries in `app/db/stories.json` for search, topic filters, pagination, and individual article pages.
 
-```bash
+## Getting started
+
+Node.js 22.13 or newer in the 22.x line, or Node.js 24 or newer, is required.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Use `npm run build` to create a production build.
 
-## Updating Policy
-
-Will keep updating all the time.
+The archive and GitHub Issues feedback links work without environment variables. To enable Supabase sign-in and registration, copy `.env.example` to `.env.local` and set the project URL and publishable key (or legacy anon key). For email confirmation, set the site's URL in the Supabase Auth URL configuration.

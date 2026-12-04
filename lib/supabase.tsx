@@ -1,15 +1,14 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+const publicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-export const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+export const hasSupabaseConfig = Boolean(url && publicKey)
 
-export const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SERVICE_ROLE_KEY!
-)
+let browserClient: SupabaseClient | undefined
 
-// export const supabase = createClientComponentClient()
+export function getSupabase() {
+  if (!url || !publicKey) return undefined
+  browserClient ??= createClient(url, publicKey)
+  return browserClient
+}

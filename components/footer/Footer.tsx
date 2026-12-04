@@ -1,14 +1,12 @@
-'use client'
-
-import React from 'react'
 import Link from 'next/link'
 
-const Footer: React.FC = () => {
-  return(
-    <footer className="row-start-3 flex gap-2 flex-wrap items-center justify-center">
-      Copyright © 2024 <Link href='https://opinions-swart.vercel.app/'>Opinions</Link>
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="shell footer-inner">
+        <Link href="/" className="footer-brand">Opinions</Link>
+        <a href="https://github.com/AmoseCP/opinions">GitHub</a>
+      </div>
     </footer>
   )
 }
-
-export default Footer

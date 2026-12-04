@@ -1,95 +1,108 @@
 'use client'
 
-import { supabase } from '@/lib/supabase'
-import { useState } from 'react'
+import Link from 'next/link'
+import { useEffect, useState, type FormEvent } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { getSupabase, hasSupabaseConfig } from '@/lib/supabase'
 
 export default function Login() {
-  const [data, setData] = useState<{email: string, password: string}>({email: '', password: ''})
-  const [loading, setLoading] = useState<boolean>(false)
-  const [error, setError] = useState<string | undefined>(undefined)
-  const login = async () => {
-    const { email, password } = data
-    if (email.length < 4 || password.length < 4) return alert("Please enter a valid email address & password length must be at least 4 characters.")
-    try {
-      setLoading(true);
-      let { data, error } = await supabase
-        .auth
-        .signUp({
-          email,
-          password
-      })
+  const [session, setSession] = useState<Session | null | undefined>(undefined)
+  const [registering, setRegistering] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
 
-      if (error) return setError('Sorry impossible to login.');
+  useEffect(() => {
+    const client = getSupabase()
+    if (!client) return
 
-      if (data) {
-        const { user } = data
-        const { access_token, refresh_token } = data.session
-        await supabase.auth.setSession({
-          access_token,
-          refresh_token
-        })
+    const { data: { subscription } } = client.auth.onAuthStateChange((event, nextSession) => {
+      if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+        setSession(nextSession)
       }
+    })
 
-    } catch (error:any) {
-      throw new Error(error)
+    return () => subscription.unsubscribe()
+  }, [])
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const client = getSupabase()
+    if (!client || loading) return
+    const fields = new FormData(event.currentTarget)
+    const credentials = {
+      email: String(fields.get('email') ?? '').trim(),
+      password: String(fields.get('password') ?? ''),
+    }
+
+    setLoading(true)
+    setError('')
+    setNotice('')
+
+    try {
+      if (registering) {
+        const { data, error } = await client.auth.signUp(credentials)
+        if (error) {
+          setError('注册失败，请检查邮箱和密码后重试。')
+        } else if (!data.session) {
+          setNotice('如果邮箱可以注册，你会收到确认邮件。请确认后再登录。')
+          setRegistering(false)
+        }
+      } else {
+        const { error } = await client.auth.signInWithPassword(credentials)
+        if (error) setError('登录失败，请检查邮箱、密码和邮箱验证状态后重试。')
+      }
+    } catch {
+      setError('暂时无法连接登录服务，请稍后重试。')
     } finally {
       setLoading(false)
     }
   }
 
-  const signUp = async () => {
+  async function signOut() {
+    const client = getSupabase()
+    if (!client || loading) return
+    setLoading(true)
+    setError('')
+    setNotice('')
     try {
-      let { data, error } = await supabase
-        .auth
-        .signUp({
-          email: 'someonetest@email.com',
-          password: 'GRPAAQGIEsssrZMCOuie'
-      })
-      if (data) {
-        console.log(data)
-      }
-
-    } catch (error) {
-      console.log(error)
+      const { error } = await client.auth.signOut()
+      if (error) setError('退出失败，请稍后重试。')
+    } catch {
+      setError('退出失败，请稍后重试。')
+    } finally {
+      setLoading(false)
     }
   }
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target
-    setData((prev: any) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
-
-  return <div className="bg-gray-100 w-full h-screen py-8">
-      <div className="bg-white rounded-lg shadow-sm border w-[300px] mx-auto px-6 py-4 grid gap-4">
-        <div className='grid'>
-          <label>E-mail</label>
-          <input
-            type='email'
-            name='email'
-            placeholder='youremail@example.com'
-            value={data?.email}
-            onChange={handleChange}
-          />
-        </div>
-        <div className='grid'>
-          <label>Password</label>
-          <input
-            type='password'
-            name='password'
-            placeholder='password'
-            value={data?.password}
-            onChange={handleChange}
-          />
-        </div>
-        {error && <div className="notification error">
-          {error}
-        </div>}
-        <div>
-          <button onClick={login} >Login</button>
-        </div>
+  return (
+    <main id="main-content" className="shell detail">
+      <div className="account-panel">
+        <h1>{session ? '账户' : registering ? '创建账户' : '登录 Opinions'}</h1>
+        {!hasSupabaseConfig && <p>登录服务暂未配置。你仍然可以浏览文章和提交反馈。</p>}
+        {hasSupabaseConfig && session === undefined && <p role="status">正在检查登录状态…</p>}
+        {error && <p role="alert" className="form-error">{error}</p>}
+        {notice && <p role="status">{notice}</p>}
+        {session && (
+          <>
+            <p>已登录为 {session.user.email}</p>
+            <button className="button outline-button" type="button" disabled={loading} onClick={signOut}>{loading ? '正在退出…' : '退出登录'}</button>
+          </>
+        )}
+        {session === null && (
+          <form className="account-form" onSubmit={submit}>
+            <label htmlFor="account-email">邮箱</label>
+            <input id="account-email" name="email" type="email" autoComplete="email" required />
+            <label htmlFor="account-password">密码</label>
+            <input key={String(registering)} id="account-password" name="password" type="password" autoComplete={registering ? 'new-password' : 'current-password'} minLength={registering ? 6 : undefined} required />
+            <button className="button primary-button" type="submit" disabled={loading}>{loading ? '正在提交…' : registering ? '注册' : '登录'}</button>
+            <button className="text-button" type="button" disabled={loading} onClick={() => { setRegistering(!registering); setError(''); setNotice('') }}>
+              {registering ? '已有账户？登录' : '创建账户'}
+            </button>
+          </form>
+        )}
+        <Link className="text-link" href="/">返回首页</Link>
       </div>
-    </div>
+    </main>
+  )
 }
